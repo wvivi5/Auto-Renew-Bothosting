@@ -41,11 +41,11 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/bothosting_key
           chmod 600 ~/.ssh/bothosting_key
-          ssh -i ~/.ssh/bothosting_key -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=~/.ssh/known_hosts -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -fN -D 127.0.0.1:1081 -p 25200 root@138.2.110.102
+          ssh -i ~/.ssh/bothosting_key -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=~/.ssh/known_hosts -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -fN -D 127.0.0.1:1082 -p 25200 root@138.2.110.102
           sleep 3
-          echo "📍 家宽出口 IP: $(curl -s -m 12 --socks5-hostname 127.0.0.1:1081 https://ipinfo.io/ip)"
+          echo "📍 家宽出口 IP: $(curl -s -m 12 --socks5-hostname 127.0.0.1:1082 https://ipinfo.io/ip)"
           echo "IS_PROXY=true" >> $GITHUB_ENV
-          echo "PROXY_SERVER=socks5://127.0.0.1:1081" >> $GITHUB_ENV
+          echo "PROXY_SERVER=socks5://127.0.0.1:1082" >> $GITHUB_ENV
 
       - name: 🚀 运行续期脚本
         env:
@@ -60,7 +60,7 @@ jobs:
         if: always()
         run: |
           pkill -f sing-box || true
-          pkill -f 'ssh .*1081' || true
+          pkill -f 'ssh .*1082' || true
           pkill -f chromedriver || true
           pkill -f chrome || true
           pkill -f Xvfb || true
