@@ -2,7 +2,7 @@ name: Auto Renew Bot-hosting
 
 on:
   schedule:
-    - cron: '00 14 */2 * *' # 晚上档: 每2天 UTC 14:00 = 北京时间 22:00 (与 wangvi60 的早上档错开)
+    - cron: '00 14 */2 * *' # 晚上档: 每2天 UTC 14:00 = 北京时间 22:00 (与 wangvi60 的上午 10:00 档错开)
   workflow_dispatch:
 
 jobs:
